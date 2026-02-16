@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - G D Global School</title>
+    <link rel="stylesheet" href="admin-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Admin Login Page -->
+    <div class="admin-login-container" id="adminLoginPage">
+        <div class="admin-login-box">
+            <div class="admin-login-header">
+                <div class="admin-brand">
+                    <i class="fas fa-user-shield"></i>
+                    <h1>G D GLOBAL SCHOOL</h1>
+                    <p>Administration Panel</p>
+                </div>
+            </div>
+            <form id="adminLoginForm" class="admin-login-form">
+                <div class="admin-form-group">
+                    <label><i class="fas fa-user"></i> Admin Username</label>
+                    <input type="text" id="adminUsername" placeholder="Enter admin username" required>
+                </div>
+                <div class="admin-form-group">
+                    <label><i class="fas fa-key"></i> Password</label>
+                    <input type="password" id="adminPassword" placeholder="Enter password" required>
+                    <button type="button" class="admin-toggle-pass">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                <div class="admin-form-options">
+                    <label class="admin-checkbox">
+                        <input type="checkbox">
+                        <span>Keep me logged in</span>
+                    </label>
+                </div>
+                <button type="submit" class="admin-login-btn">
+                    <span>Access Admin Panel</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+            <div class="admin-login-footer">
+                <p>Secure access only for authorized administrators</p>
+                <a href="index.html"><i class="fas fa-home"></i> Back to Website</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div class="admin-dashboard" id="adminDashboard" style="display: none;">
+        <!-- Admin Sidebar -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="admin-sidebar-header">
+                <div class="admin-logo">
+                    <i class="fas fa-user-shield"></i>
+                    <div>
+                        <h3>Admin Panel</h3>
+                        <span>Management System</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="admin-nav">
+                <div class="admin-nav-section">
+                    <p class="nav-section-title">MAIN</p>
+                    <a href="#" class="admin-nav-item active" data-section="dashboard">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="admin-nav-item" data-section="analytics">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Analytics</span>
+                    </a>
+                </div>
+                <div class="admin-nav-section">
+                    <p class="nav-section-title">MANAGEMENT</p>
+                    <a href="#" class="admin-nav-item" data-section="students">
+                        <i class="fas fa-user-graduate"></i>
+                        <span>Students</span>
+                    </a>
+                    <a href="#" class="admin-nav-item" data-section="faculty">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>Faculty</span>
+                    </a>
+                    <a href="#" class="admin-nav-item" data-section="attendance">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>Attendance</span>
+                    </a>
+                    <a href="#" class="admin-nav-item" data-section="results">
+                        <i class="fas fa-trophy"></i>
+                        <span>Results</span>
+                    </a>
+                    <a href="#" class="admin-nav-item" data-section="fees">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Fee Management</span>
+                    </a>
+                </div>
+                <div class="admin-nav-section">
+                    <p class="nav-section-title">CONTENT</p>
+                    <a href="#" class="admin-nav-item" data-section="materials">
+                        <i class="fas fa-book"></i>
+                        <span>Study Materials</span>
+                    </a>
+                    <a href="#" class="admin-nav-item" data-section="notices">
+                        <i class="fas fa-bullhorn"></i>
+                        <span>Notices</span>
+                    </a>
+                    <a href="#" class="admin-nav-item" data-section="communication">
+                        <i class="fas fa-comments"></i>
+                        <span>Communication</span>
+                    </a>
+                </div>
+                <div class="admin-nav-section">
+                    <p class="nav-section-title">SYSTEM</p>
+                    <a href="#" class="admin-nav-item" data-section="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </div>
+            </nav>
+            <div class="admin-sidebar-footer">
+                <a href="#" class="admin-nav-item" onclick="adminLogout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Admin Main Content -->
+        <main class="admin-main">
+            <!-- Admin Top Bar -->
+            <div class="admin-topbar">
+                <div class="admin-topbar-left">
+                    <button class="admin-menu-toggle" id="adminMenuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2 id="adminPageTitle">Dashboard Overview</h2>
+                </div>
+                <div class="admin-topbar-right">
+                    <div class="admin-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                    <button class="admin-notification">
+                        <i class="fas fa-bell"></i>
+                        <span class="admin-notif-badge">5</span>
+                    </button>
+                    <div class="admin-profile">
+                        <div class="admin-avatar">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="admin-profile-info">
+                            <span class="admin-name">Admin User</span>
+                            <span class="admin-role">System Administrator</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Content Area -->
+            <div class="admin-content">
+                <!-- Dashboard Section -->
+                <section id="dashboard" class="admin-section active">
+                    <div class="admin-stats-row">
+                        <div class="admin-stat-box blue">
+                            <div class="stat-box-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-box-data">
+                                <h3>1,542</h3>
+                                <p>Total Students</p>
+                                <span class="stat-change positive">
+                                    <i class="fas fa-arrow-up"></i> 12% this month
+                                </span>
+                            </div>
+                        </div>
+                        <div class="admin-stat-box green">
+                            <div class="stat-box-icon">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <div class="stat-box-data">
+                                <h3>78</h3>
+                                <p>Faculty Members</p>
+                                <span class="stat-change">Active</span>
+                            </div>
+                        </div>
+                        <div class="admin-stat-box orange">
+                            <div class="stat-box-icon">
+                                <i class="fas fa-rupee-sign"></i>
+                            </div>
+                            <div class="stat-box-data">
+                                <h3>₹42.5L</h3>
+                                <p>Fee Collection</p>
+                                <span class="stat-change positive">
+                                    <i class="fas fa-arrow-up"></i> 8% this month
+                                </span>
+                            </div>
+                        </div>
+                        <div class="admin-stat-box purple">
+                            <div class="stat-box-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="stat-box-data">
+                                <h3>94.2%</h3>
+                                <p>Avg Attendance</p>
+                                <span class="stat-change positive">
+                                    <i class="fas fa-arrow-up"></i> 2.1% improvement
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-dashboard-grid">
+                        <div class="admin-chart-card">
+                            <div class="chart-card-header">
+                                <h3><i class="fas fa-chart-area"></i> Student Enrollment Trend</h3>
+                                <select class="chart-select">
+                                    <option>Last 6 Months</option>
+                                    <option>Last Year</option>
+                                </select>
+                            </div>
+                            <div class="chart-area">
+                                <canvas id="enrollmentChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="admin-chart-card">
+                            <div class="chart-card-header">
+                                <h3><i class="fas fa-chart-bar"></i> Fee Collection Status</h3>
+                                <select class="chart-select">
+                                    <option>Current Month</option>
+                                    <option>Last Month</option>
+                                </select>
+                            </div>
+                            <div class="chart-area">
+                                <canvas id="feeChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-dashboard-grid">
+                        <div class="admin-list-card">
+                            <div class="list-card-header">
+                                <h3><i class="fas fa-exclamation-triangle"></i> Pending Actions</h3>
+                                <a href="#" class="view-all-link">View All</a>
+                            </div>
+                            <div class="action-list">
+                                <div class="action-item urgent">
+                                    <div class="action-icon">
+                                        <i class="fas fa-clipboard-check"></i>
+                                    </div>
+                                    <div class="action-info">
+                                        <h4>15 Fee Reminders</h4>
+                                        <p>Pending fee collection notifications</p>
+                                    </div>
+                                    <button class="action-btn">Send</button>
+                                </div>
+                                <div class="action-item">
+                                    <div class="action-icon">
+                                        <i class="fas fa-file-alt"></i>
+                                    </div>
+                                    <div class="action-info">
+                                        <h4>Class 10 Results</h4>
+                                        <p>Pending publication approval</p>
+                                    </div>
+                                    <button class="action-btn">Review</button>
+                                </div>
+                                <div class="action-item">
+                                    <div class="action-icon">
+                                        <i class="fas fa-user-plus"></i>
+                                    </div>
+                                    <div class="action-info">
+                                        <h4>12 New Admissions</h4>
+                                        <p>Pending document verification</p>
+                                    </div>
+                                    <button class="action-btn">Review</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="admin-list-card">
+                            <div class="list-card-header">
+                                <h3><i class="fas fa-calendar-alt"></i> Upcoming Events</h3>
+                                <a href="#" class="view-all-link">View All</a>
+                            </div>
+                            <div class="event-list">
+                                <div class="event-item">
+                                    <div class="event-date">
+                                        <span class="event-day">20</span>
+                                        <span class="event-month">MAR</span>
+                                    </div>
+                                    <div class="event-details">
+                                        <h4>Parent-Teacher Meeting</h4>
+                                        <p>All classes • 10:00 AM - 2:00 PM</p>
+                                    </div>
+                                </div>
+                                <div class="event-item">
+                                    <div class="event-date">
+                                        <span class="event-day">25</span>
+                                        <span class="event-month">MAR</span>
+                                    </div>
+                                    <div class="event-details">
+                                        <h4>Annual Sports Day</h4>
+                                        <p>School Grounds • 8:00 AM onwards</p>
+                                    </div>
+                                </div>
+                                <div class="event-item">
+                                    <div class="event-date">
+                                        <span class="event-day">01</span>
+                                        <span class="event-month">APR</span>
+                                    </div>
+                                    <div class="event-details">
+                                        <h4>Term 2 Examinations Begin</h4>
+                                        <p>Classes 9-12</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-quick-actions">
+                        <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                        <div class="quick-action-grid">
+                            <button class="quick-action-btn blue">
+                                <i class="fas fa-user-plus"></i>
+                                <span>Add Student</span>
+                            </button>
+                            <button class="quick-action-btn green">
+                                <i class="fas fa-upload"></i>
+                                <span>Upload Materials</span>
+                            </button>
+                            <button class="quick-action-btn orange">
+                                <i class="fas fa-bullhorn"></i>
+                                <span>Create Notice</span>
+                            </button>
+                            <button class="quick-action-btn purple">
+                                <i class="fas fa-sms"></i>
+                                <span>Send SMS</span>
+                            </button>
+                            <button class="quick-action-btn red">
+                                <i class="fas fa-file-upload"></i>
+                                <span>Publish Results</span>
+                            </button>
+                            <button class="quick-action-btn teal">
+                                <i class="fas fa-calendar-plus"></i>
+                                <span>Mark Attendance</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Students Section -->
+                <section id="students" class="admin-section">
+                    <div class="section-header-bar">
+                        <h2>Student Management</h2>
+                        <div class="section-actions">
+                            <button class="primary-btn">
+                                <i class="fas fa-user-plus"></i> Add New Student
+                            </button>
+                            <button class="secondary-btn">
+                                <i class="fas fa-download"></i> Export Data
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="admin-filter-bar">
+                        <div class="filter-group">
+                            <select class="filter-select">
+                                <option>All Classes</option>
+                                <option>Class 1</option>
+                                <option>Class 2</option>
+                                <option>Class 10</option>
+                                <option>Class 12</option>
+                            </select>
+                            <select class="filter-select">
+                                <option>All Sections</option>
+                                <option>Section A</option>
+                                <option>Section B</option>
+                            </select>
+                            <input type="text" class="filter-search" placeholder="Search students...">
+                        </div>
+                    </div>
+
+                    <div class="admin-data-table-card">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th><input type="checkbox"></th>
+                                    <th>Student ID</th>
+                                    <th>Name</th>
+                                    <th>Class</th>
+                                    <th>Section</th>
+                                    <th>Contact</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><input type="checkbox"></td>
+                                    <td><strong>GDG/2024/1234</strong></td>
+                                    <td>
+                                        <div class="student-cell">
+                                            <div class="student-avatar">RS</div>
+                                            <span>Rahul Sharma</span>
+                                        </div>
+                                    </td>
+                                    <td>10</td>
+                                    <td>A</td>
+                                    <td>+91 98765 43210</td>
+                                    <td><span class="status-pill active">Active</span></td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="action-icon" title="View"><i class="fas fa-eye"></i></button>
+                                            <button class="action-icon" title="Edit"><i class="fas fa-edit"></i></button>
+                                            <button class="action-icon" title="Delete"><i class="fas fa-trash"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><input type="checkbox"></td>
+                                    <td><strong>GDG/2024/1235</strong></td>
+                                    <td>
+                                        <div class="student-cell">
+                                            <div class="student-avatar">PS</div>
+                                            <span>Priya Singh</span>
+                                        </div>
+                                    </td>
+                                    <td>12</td>
+                                    <td>B</td>
+                                    <td>+91 98765 43211</td>
+                                    <td><span class="status-pill active">Active</span></td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="action-icon" title="View"><i class="fas fa-eye"></i></button>
+                                            <button class="action-icon" title="Edit"><i class="fas fa-edit"></i></button>
+                                            <button class="action-icon" title="Delete"><i class="fas fa-trash"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><input type="checkbox"></td>
+                                    <td><strong>GDG/2024/1236</strong></td>
+                                    <td>
+                                        <div class="student-cell">
+                                            <div class="student-avatar">AK</div>
+                                            <span>Amit Kumar</span>
+                                        </div>
+                                    </td>
+                                    <td>9</td>
+                                    <td>A</td>
+                                    <td>+91 98765 43212</td>
+                                    <td><span class="status-pill active">Active</span></td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="action-icon" title="View"><i class="fas fa-eye"></i></button>
+                                            <button class="action-icon" title="Edit"><i class="fas fa-edit"></i></button>
+                                            <button class="action-icon" title="Delete"><i class="fas fa-trash"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Other Admin Sections -->
+                <section id="analytics" class="admin-section">
+                    <h2>Analytics & Reports</h2>
+                    <p>Analytics section with comprehensive data visualization...</p>
+                </section>
+
+                <section id="faculty" class="admin-section">
+                    <h2>Faculty Management</h2>
+                    <p>Faculty management section...</p>
+                </section>
+
+                <section id="attendance" class="admin-section">
+                    <h2>Attendance Management</h2>
+                    <p>Attendance tracking and management...</p>
+                </section>
+
+                <section id="results" class="admin-section">
+                    <h2>Results Management</h2>
+                    <p>Results publication and management...</p>
+                </section>
+
+                <section id="fees" class="admin-section">
+                    <h2>Fee Management</h2>
+                    <p>Fee collection and tracking...</p>
+                </section>
+
+                <section id="materials" class="admin-section">
+                    <h2>Study Materials</h2>
+                    <p>Upload and manage study materials...</p>
+                </section>
+
+                <section id="notices" class="admin-section">
+                    <h2>Notices & Announcements</h2>
+                    <p>Create and publish notices...</p>
+                </section>
+
+                <section id="communication" class="admin-section">
+                    <h2>Communication</h2>
+                    <p>SMS, Email, and WhatsApp notifications...</p>
+                </section>
+
+                <section id="settings" class="admin-section">
+                    <h2>System Settings</h2>
+                    <p>System configuration and settings...</p>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="admin-script.js"></script>
+</body>
+</html>
